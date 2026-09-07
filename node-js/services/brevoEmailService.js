@@ -2,7 +2,6 @@ const { BrevoClient } = require('@getbrevo/brevo');
 
 const DEFAULT_SENDER_NAME = 'S.K SERVICE';
 const DEFAULT_SUBJECT = 'Neue Anfrage von der Website';
-const DEFAULT_GARDEN_RECIPIENT_EMAIL = 'schiling2000@gmail.com';
 const GARDEN_SERVICE_LABELS = new Set([
 	'heckenschnitt',
 	'rasenmähen',
@@ -54,7 +53,7 @@ function isNonFenceGardenRequest(payload = {}) {
 
 function resolveRecipientEmail(payload = {}) {
 	if (isNonFenceGardenRequest(payload)) {
-		return process.env.BREVO_GARDEN_RECIPIENT_EMAIL || DEFAULT_GARDEN_RECIPIENT_EMAIL;
+		return getRequiredEnv('BREVO_GARDEN_RECIPIENT_EMAIL');
 	}
 
 	return getRequiredEnv('BREVO_RECIPIENT_EMAIL');
