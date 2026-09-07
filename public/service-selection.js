@@ -119,6 +119,25 @@
     }
 
     /**
+     * Saves selected service data from a lightweight service link.
+     * @param {HTMLElement} link
+     * @returns {void}
+     */
+    function saveServiceLinkSelection(link) {
+        const label = link.dataset.serviceLabel?.trim() || link.textContent?.trim() || '';
+        const image = link.dataset.serviceImage?.trim() || '';
+        const category = link.dataset.serviceCategory?.trim() || resolveCategoryLabel(image);
+        if (!label && !image) return;
+
+        const payload = { label, image, category };
+        try {
+            sessionStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (_) {
+            // Ignore sessionStorage errors (private mode / disabled storage).
+        }
+    }
+
+    /**
      * Registers click listener and stores selected card data
      * before navigation to /calculate.
      * @returns {void}
@@ -126,8 +145,14 @@
 	function bindServiceCardSelection() {
 		document.addEventListener('click', (event) => {
 			const card = event.target.closest('a.service-card[href*="/calculate"]');
-			if (!card) return;
-			saveServiceSelection(card);
+			if (card) {
+				saveServiceSelection(card);
+				return;
+			}
+
+			const serviceLink = event.target.closest('a[data-service-label][href*="/calculate"]');
+			if (!serviceLink) return;
+			saveServiceLinkSelection(serviceLink);
 		});
 	}
 

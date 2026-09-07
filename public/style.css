@@ -1579,6 +1579,192 @@ body.has-portfolio-open {
 }
 
 /* =========================
+   SERVICE AREA
+   ========================= */
+
+.service-area-section {
+    padding: 22px 0 58px;
+    background: var(--bg-soft);
+}
+
+.service-area-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+    gap: 34px;
+    align-items: center;
+    padding: 26px 0 26px 22px;
+    border-left: 3px solid rgba(16, 185, 129, 0.55);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.service-area-copy {
+    max-width: 760px;
+}
+
+.service-area-copy h2 {
+    margin: 0 0 16px;
+    font-size: 30px;
+    line-height: 1.15;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.service-area-copy p {
+    margin: 0;
+    max-width: 720px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.service-area-copy p + p {
+    margin-top: 12px;
+}
+
+.service-area-places {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.service-area-places span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* =========================
+   CATEGORY SEO TEXT
+   ========================= */
+
+.category-seo {
+    padding: 0 0 54px;
+    background: var(--bg-soft);
+}
+
+.category-seo-content {
+    max-width: 980px;
+    padding: 26px 0 0 22px;
+    border-left: 3px solid rgba(16, 185, 129, 0.55);
+}
+
+.category-seo-content h2 {
+    margin: 0 0 16px;
+    font-size: 30px;
+    line-height: 1.15;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.category-seo-content p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.category-seo-content p + p {
+    margin-top: 12px;
+}
+
+.category-seo-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    justify-content: flex-start;
+    margin-top: 18px;
+}
+
+.category-seo-tags span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(15, 61, 46, 0.06);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* =========================
+   SERVICE DETAIL SEO
+   ========================= */
+
+.service-detail-seo {
+    padding: 0 0 58px;
+    background: var(--bg-soft);
+}
+
+.service-detail-seo__head {
+    max-width: 760px;
+    margin-bottom: 22px;
+}
+
+.service-detail-seo__head h2 {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.15;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.service-detail-seo__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.service-detail-seo__item {
+    padding: 22px 22px 20px;
+    border: 1px solid rgba(15, 61, 46, 0.1);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.58);
+}
+
+.service-detail-seo__item h3 {
+    margin: 0 0 10px;
+    color: var(--text);
+    font-size: 19px;
+    line-height: 1.25;
+    font-weight: 600;
+}
+
+.service-detail-seo__item p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.service-detail-seo__item a {
+    display: inline-flex;
+    margin-top: 16px;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.service-detail-seo__item a:hover {
+    color: var(--primary-hover);
+}
+
+/* =========================
    FAQ
    ========================= */
 
@@ -2271,6 +2457,10 @@ body.has-portfolio-open {
 
     .services-feature {
         height: 500px;
+    }
+
+    .service-detail-seo__list {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -3266,7 +3456,8 @@ body.has-portfolio-open {
     }
 
     .references,
-    .services {
+    .services,
+    .service-area-section {
         padding-top: var(--section-join-space);
         padding-bottom: var(--section-space);
     }
@@ -3304,6 +3495,100 @@ body.has-portfolio-open {
 
     .steps-grid {
         gap: var(--space-md);
+    }
+
+    .service-area-card {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+        width: calc(100vw - 40px);
+        max-width: calc(100vw - 40px);
+        padding: clamp(22px, 6vw, 30px);
+        border-radius: 16px;
+    }
+
+    .service-area-copy h2 {
+        font-size: var(--text-h2) !important;
+        line-height: var(--line-heading) !important;
+        margin-bottom: var(--space-sm);
+    }
+
+    .service-area-copy p {
+        font-size: var(--text-body);
+        line-height: var(--line-body);
+    }
+
+    .service-area-places {
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .service-area-places span {
+        min-height: 32px;
+        padding: 7px 11px;
+        font-size: var(--text-small);
+    }
+
+    .category-seo {
+        padding-bottom: var(--section-space);
+    }
+
+    .category-seo-content {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+        padding-top: var(--space-lg);
+    }
+
+    .category-seo-content h2 {
+        font-size: var(--text-h2) !important;
+        line-height: var(--line-heading) !important;
+        margin-bottom: var(--space-sm);
+    }
+
+    .category-seo-content p {
+        font-size: var(--text-body);
+        line-height: var(--line-body);
+    }
+
+    .category-seo-tags {
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .category-seo-tags span {
+        min-height: 30px;
+        padding: 7px 10px;
+        font-size: var(--text-small);
+    }
+
+    .service-detail-seo {
+        padding-bottom: var(--section-space);
+    }
+
+    .service-detail-seo__head {
+        margin-bottom: var(--space-md);
+    }
+
+    .service-detail-seo__head h2 {
+        font-size: var(--text-h2) !important;
+        line-height: var(--line-heading) !important;
+    }
+
+    .service-detail-seo__list {
+        gap: var(--space-sm);
+    }
+
+    .service-detail-seo__item {
+        padding: var(--space-md);
+    }
+
+    .service-detail-seo__item h3 {
+        font-size: var(--text-h3);
+        line-height: var(--line-heading);
+    }
+
+    .service-detail-seo__item p {
+        font-size: var(--text-body);
+        line-height: var(--line-body);
     }
 
     .step-item {
