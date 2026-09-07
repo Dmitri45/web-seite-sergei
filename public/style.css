@@ -198,6 +198,48 @@ header {
     box-sizing: border-box;
 }
 
+.breadcrumbs-section {
+    background: var(--bg-soft);
+    padding: 14px 0 0;
+}
+
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.breadcrumbs a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.breadcrumbs a:hover {
+    color: var(--primary);
+}
+
+.breadcrumbs span[aria-current="page"] {
+    color: var(--text);
+    font-weight: 700;
+}
+
+.breadcrumbs__separator {
+    color: rgba(15, 23, 42, 0.36);
+}
+
+.breadcrumbs-section + .services {
+    padding-top: 34px;
+}
+
+.breadcrumbs-section + .legal-content {
+    padding-top: 34px;
+}
+
 /* Expand info block */
 
 .header-expand {

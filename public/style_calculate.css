@@ -79,6 +79,10 @@ body.page-calculate .hero-subtitle {
     padding: 30px 0 70px;
 }
 
+.breadcrumbs-section + .calc {
+    padding-top: 24px;
+}
+
 .calc-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 320px;
