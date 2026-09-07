@@ -13,7 +13,7 @@
  * OpenRouteService API Key
  * @type {string}
  */
-const ORS_API_KEY = process.env.ORS_API_KEY || 'eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6ImUzOTQwODUyYTQxYzQ3OWFiZjkyMDY1NDcyM2JlZGI0IiwiaCI6Im11cm11cjY0In0=';
+const ORS_API_KEY = process.env.ORS_API_KEY;
 
 /**
  * Base coordinates (office/warehouse)
@@ -24,6 +24,18 @@ const BASE_COORDS = [
     Number(process.env.COMPANY_LAT) || 51.56523808298011
 ];
 const PRICE_PER_KM = 1.8;
+
+/**
+ * Reads the configured OpenRouteService API key.
+ * @returns {string} Configured OpenRouteService API key.
+ * @throws {Error} When ORS_API_KEY is missing.
+ */
+function getORSApiKey() {
+    if (!ORS_API_KEY) {
+        throw new Error('ORS_API_KEY is not configured');
+    }
+    return ORS_API_KEY;
+}
 
 /**
  * Normalizes an address point into OpenRouteService coordinates.
@@ -98,7 +110,7 @@ async function fetchORSMatrixForLocations(locations) {
         const orsResponse = await fetch('https://api.openrouteservice.org/v2/matrix/driving-car', {
             method: 'POST',
             headers: {
-                'Authorization': ORS_API_KEY,
+                'Authorization': getORSApiKey(),
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
